@@ -11,12 +11,12 @@ Credit is recorded here for our own records.
 | garden-gods-red-peaks | services/child-and-teen-therapy (header) | Garden of the Gods, Colorado Springs | Melanie Magdalena (@m2creates) | https://unsplash.com/photos/dDWLTcR9Gpc |
 | downtown-colorado-springs | not in use (was journal: back-to-school-anxiety) | Downtown Colorado Springs | Kevin Bree (@kevinbree) | https://unsplash.com/photos/67vlhboncRU |
 | pikes-peak-haze | journal: dissociation-feeling-far-away | Pikes Peak | Alexis Marts (@amarts) | https://unsplash.com/photos/n8YpKkwo-is |
-| garden-gods-formation | not in use (was journal: emdr-vs-talk-therapy) | Garden of the Gods, Colorado Springs | Benoit Lamarche (@thirdcoastdad) | https://unsplash.com/photos/cBrJVVxNF30 |
+| garden-gods-formation | services/life-transitions-therapy (header) | Garden of the Gods, Colorado Springs | Benoit Lamarche (@thirdcoastdad) | https://unsplash.com/photos/cBrJVVxNF30 |
 | garden-gods-winter-fence | journal: first-holiday-after-loss | Garden of the Gods, Colorado Springs | Nathan Andress (@nathan_andress) | https://unsplash.com/photos/1QnJf5QQfkc |
 | red-rock-canyon-sunrise | journal: grieving-someone-still-here | Red Rock Canyon Open Space, Colorado Springs | Kevin Bree (@kevinbree) | https://unsplash.com/photos/VjGkaLszokg |
 | pikes-peak-moonrise-city | not in use (was journal: holidays-family-stuff) | Colorado Springs | Matt Noble (@mcnoble) | https://unsplash.com/photos/2UqfOSGJ2Qo |
 | pikes-peak-meadow | journal: mental-health-awareness-month | Pikes Peak region | Gigi F. (@coloradogigi) | https://unsplash.com/photos/SdOXjC4-ja4 |
-| pikes-peak-highway-snow | not in use (was journal: military-kids-pcs-move) | Pikes Peak | Ethan Rush (@frisky_coyote) | https://unsplash.com/photos/wM6hgDBxkp0 |
+| pikes-peak-highway-snow | services/life-transitions-therapy | Pikes Peak | Ethan Rush (@frisky_coyote) | https://unsplash.com/photos/wM6hgDBxkp0 |
 | manitou-creek-bridge | not in use (was journal: panic-attacks-body) | Manitou Springs | Mikey Frost (@frostyfilmsandphoto) | https://unsplash.com/photos/Ns23iGDrgAY |
 | pikes-peak-overlook | not in use (was journal: people-pleasing) | Pikes Peak | Connor Betts (@connorbetts) | https://unsplash.com/photos/FsHskuXmKxw |
 | balanced-rock-snow | not in use (was journal: perfectionism) | Garden of the Gods, Colorado Springs | Nathan Andress (@nathan_andress) | https://unsplash.com/photos/augoVbMnaoc |

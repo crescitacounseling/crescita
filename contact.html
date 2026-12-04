@@ -218,6 +218,7 @@
             </div>
             <div class="form-group" style="margin-bottom:1rem"><label for="svc">What you're curious about</label><select id="svc" name="interest"><option value="not-sure">Not sure yet</option><option value="individual">Individual therapy</option><option value="emdr">EMDR therapy</option><option value="child-teen">Child &amp; teen therapy</option></select></div>
             <div class="form-group" style="margin-bottom:1rem"><label for="msg">What's loud right now? <span class="req">*</span></label><textarea id="msg" name="message" required placeholder="A few sentences is plenty. We'll follow up to talk more."></textarea></div>
+            <div class="form-group" style="margin-bottom:1rem"><label for="hq">Quick check: what is <span data-human-q>3 + 4</span>? <span class="req">*</span></label><input type="text" id="hq" name="human" required inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" style="max-width:8rem"><input type="hidden" name="ha" value="3"><input type="hidden" name="hb" value="4"><input type="hidden" name="started" value=""></div>
             <label class="form-checkbox" style="margin-bottom:1.25rem"><input type="checkbox" name="consent" required><span>I understand my submission will be reviewed by Crescita Counseling and that I shouldn't share detailed medical information through this form.</span></label>
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this field empty" style="position:absolute;left:-9999px">
             <button type="submit" class="btn btn-rose" style="width:100%">Send message</button>
@@ -280,7 +281,7 @@
           <li><a href="/services/anxiety-therapy">Anxiety Therapy</a></li>
           <li><a href="/services/military-family-therapy">Military Families</a></li>
           <li><a href="/services/online-therapy-colorado">Online Therapy</a></li>
-          <li><a href="/services/grief-counseling">Grief Counseling</a></li>
+          <li><a href="/services/grief-counseling">Grief Counseling</a></li><li><a href="/services/life-transitions-therapy">Life Transitions</a></li>
           <li><a href="/services/parts-work-therapy">Parts Work &amp; Dissociation</a></li>
           <li><a href="/services/brainspotting-therapy">Brainspotting</a></li>
           <li><a href="/services/adhd-neurodivergent-therapy">ADHD &amp; Neurodivergence</a></li>
@@ -361,6 +362,12 @@
   const form = document.querySelector('#contact-form');
   if (!form) return;
 
+  // Quick check: a small sum that changes on every visit, plus the time the page opened.
+  const ha = 1 + Math.floor(Math.random() * 9), hb = 1 + Math.floor(Math.random() * 9);
+  form.ha.value = ha; form.hb.value = hb; form.started.value = Date.now();
+  const hq = form.querySelector('[data-human-q]');
+  if (hq) hq.textContent = ha + ' + ' + hb;
+
   const status = form.querySelector('[data-form-status]');
   const submitBtn = form.querySelector('[type="submit"]');
 
@@ -394,6 +401,10 @@
         interest: form.interest.value,
         message: form.message.value.trim(),
         consent: form.consent.checked,
+        human: form.human.value.trim(),
+        ha: form.ha.value,
+        hb: form.hb.value,
+        started: form.started.value,
         _gotcha: hp ? hp.value : '',
         'cf-turnstile-response': turnstile ? turnstile.value : ''
       };

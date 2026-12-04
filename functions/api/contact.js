@@ -434,6 +434,16 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const issue = problem(f, health);
   if (issue) return json({ ok: false, error: issue }, 400);
 
+  // Contact form only: a small sum the page asks, and a minimum time on the page.
+  // Bots that post straight here never see the sum; people get a clear message.
+  if (!f.careers && !health) {
+    const a = Number(data.ha), b = Number(data.hb), ans = Number(String(data.human || '').trim());
+    const okSum = Number.isInteger(a) && Number.isInteger(b) && a >= 1 && a <= 9 && b >= 1 && b <= 9 && ans === a + b;
+    if (!okSum) return json({ ok: false, error: 'The quick check didn’t add up. Please try that sum again.' }, 400);
+    const started = Number(data.started);
+    if (started && Date.now() - started < 3000) return json({ ok: true });
+  }
+
   if (env.TURNSTILE_SECRET && !health) {
     const body = new FormData();
     body.append('secret', env.TURNSTILE_SECRET);
@@ -468,7 +478,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
 
   const note = f.careers ? careersNotification(f) : contactNotification(f);
-  const subject = f.careers ? `[Careers] New application from ${f.name}` : `New inquiry from ${f.name}`;
+  // Sales pitches (SEO, websites, marketing, AI search) still arrive, but marked so they're easy to skip.
+  const pitch = !f.careers && /\b(seo|search engine|first page of google|rank(ing)? (higher|on google)|backlinks?|web ?design|website (design|redesign|audit)|ai search|chatgpt results|google ads|ppc|lead generation|marketing (agency|services)|digital marketing|social media management)\b/i.test(String(data.message || ''));
+  const subject = f.careers ? `[Careers] New application from ${f.name}` : `${pitch ? '[Likely sales pitch] ' : ''}New inquiry from ${f.name}`;
   try {
     await send(env, {
       from,
