@@ -12,5 +12,12 @@ export async function onRequest({ request, next }) {
   if (url.hostname === PAGES_HOST) {
     return Response.redirect(CANONICAL + url.pathname + url.search, 301);
   }
-  return next();
+  const response = await next();
+  // Branch previews: leave Google Analytics out so preview visits aren't counted.
+  if (url.hostname.endsWith('.' + PAGES_HOST)) {
+    return new HTMLRewriter()
+      .on('script[src*="googletagmanager.com"]', { element: (el) => el.remove() })
+      .transform(response);
+  }
+  return response;
 }
