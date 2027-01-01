@@ -209,9 +209,16 @@
   <!-- journal:start -->
   <url>
     <loc>https://www.crescitacounseling.com/journal/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crescitacounseling.com/journal/online-therapy-first-session</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <url>
